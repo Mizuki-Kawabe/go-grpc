@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "./go_protocol_buffer";
+
+// リクエスト：注文個数を送る
+message OrderRequest {
+  int32 quantity = 1;
+}
+
+// レスポンス：合計金額を返す
+message OrderResponse {
+  int32 total_price = 1;
+}
+
+// サービス定義
+service OrderService {
+  rpc GetTotal (OrderRequest) returns (OrderResponse);
+}
